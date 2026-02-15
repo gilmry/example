@@ -102,3 +102,9 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#81** - Controller `Admin\Users::delete()` : suppression utilisateur
 - **#82** - Vue liste utilisateurs DataTables `admin/users/index.php`
 - **#83** - Vue detail utilisateur `admin/users/view.php`
+- **#84** - Model `LevelModel` : getEnabledLevels(), getAllWithStats()
+- **#85** - Controller `Admin\Levels::index()` : liste niveaux avec stats
+- **#86** - Controller `Admin\Levels::edit()` : modifier niveau
+- **#87** - Controller `Admin\Levels::toggleEnabled()` : activer/desactiver AJAX
+- **#88** - Vue liste niveaux `admin/levels/index.php`
+- **#89** - Vue edition niveau `admin/levels/edit.php`
