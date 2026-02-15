@@ -158,3 +158,25 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#133** - Routes parent/* avec filtres auth + parent (dashboard, children CRUD, progression)
 - **#134** - Routes game/* avec filtres auth + parent (play, next-exercise, check-answer, complete, results)
 - **#135** - Routes admin/* avec filtres auth + admin (dashboard, users, levels, exercises, stats)
+
+### Phase 10 - Documentation
+- **#136** - `docs/README.md` : vue d'ensemble projet, architecture, structure, niveaux, roles, flux
+- **#137** - `docs/database/schema.md` : schema BDD complet (9 tables, colonnes, FK, diagramme ER)
+- **#138** - `docs/database/migrations.md` : liste migrations, seeders, commandes
+- **#139** - `docs/config/App.md` : parametres App.php et .env
+- **#140** - `docs/config/Routes.md` : tableau complet de toutes les routes par groupe
+- **#141** - `docs/config/Filters.md` : documentation filtres config
+- **#142** - `docs/controllers/Auth.md` : documentation controller Auth (6 methodes)
+- **#143** - `docs/controllers/Game.md` : documentation controller Game (6 methodes)
+- **#144** - `docs/controllers/Parent_*.md` : documentation controllers Parent (Dashboard, Children, Progression)
+- **#145** - `docs/controllers/Admin_*.md` : documentation controllers Admin (Dashboard, Users, Levels, Exercises, Stats)
+- **#146** - `docs/models/*.md` : documentation 9 models (un fichier par model)
+- **#147** - `docs/views/views.md` : documentation vues par groupe (layouts, auth, parent, admin, game)
+- **#148** - `docs/filters/filters.md` : documentation filtres de securite
+- **#149** - `docs/public/css.md` : documentation CSS (palette, animations, responsive)
+- **#150** - `docs/public/js_game_engine.md` : documentation GameEngine + SoundManager
+- **#151** - `docs/public/js_drag_drop.md` : documentation drag & drop jQuery UI
+- **#152** - `docs/public/js_admin.md` : documentation DataTables + toggles admin
+- **#153** - `docs/public/js_parent.md` : documentation JS parent dashboard
+- **#154** - `docs/public/sounds_images.md` : documentation sons et images
+- **#155** - Commentaires inline abondants dans tous les fichiers source (deja presents)
