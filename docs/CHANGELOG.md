@@ -46,6 +46,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#31** - Filtre `AuthFilter` : verifie session user_id + compte actif
 - **#32** - Filtre `AdminFilter` : verifie role === 'admin'
 - **#33** - Filtre `ParentFilter` : verifie role === 'parent'
+- **#34** - Enregistrement des 3 filtres (auth, admin, parent) dans `Config/Filters.php`
 
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
