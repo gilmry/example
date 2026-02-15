@@ -226,3 +226,8 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - Fix URLs AJAX jeu en kebab-case (next-exercise, check-answer, complete-session)
 - Ajout variables JS globales (baseUrl, csrfName, csrfHash) dans layout game
 - Remplacement CDN par assets vendor locaux (Bootstrap, jQuery, jQuery UI, DataTables) pour eviter blocage Tracking Prevention
+- Redirection page accueil vers login
+- Fix DataTables admin : URLs kebab-case, POST+CSRF, langue locale inline
+- Fix CSRF regenerate=false pour compatibilite AJAX
+- Fix session savePath, noms session dans navbar
+- Fix coherence niveaux desactives : filtre `is_enabled` dans `getProgressForChild()`, verification dans `Game::play()`

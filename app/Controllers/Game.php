@@ -8,6 +8,7 @@ use App\Models\ExerciseModel;
 use App\Models\GameSessionModel;
 use App\Models\ExerciseAttemptModel;
 use App\Models\BadgeModel;
+use App\Models\LevelModel;
 
 /**
  * Game Controller
@@ -63,6 +64,13 @@ class Game extends BaseController
         $childId = session()->get('active_child_id');
         if (! $childId) {
             return redirect()->to('/parent/dashboard')->with('error', 'Selectionnez un enfant.');
+        }
+
+        // Verifier que le niveau existe et est actif
+        $levelModel = new LevelModel();
+        $level = $levelModel->find($levelId);
+        if (! $level || ! $level['is_enabled']) {
+            return redirect()->to("/game/index/{$childId}")->with('error', 'Ce niveau n\'est pas disponible.');
         }
 
         // Verifier que le niveau est deverrouille

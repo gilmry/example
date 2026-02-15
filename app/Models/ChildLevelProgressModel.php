@@ -46,6 +46,7 @@ class ChildLevelProgressModel extends Model
         return $this->select('child_level_progress.*, levels.name as level_name, levels.description as level_description, levels.level_order, levels.passing_score')
                      ->join('levels', 'levels.id = child_level_progress.level_id')
                      ->where('child_level_progress.child_id', $childId)
+                     ->where('levels.is_enabled', 1)
                      ->orderBy('levels.level_order', 'ASC')
                      ->findAll();
     }
