@@ -68,3 +68,8 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 
 ### Phase 6 - Module Parent
 - **#51** - Model `ChildModel` : CRUD, getByParent(), updateStars()
+- **#52** - Controller `Parent\Children::index()` : liste des enfants
+- **#53** - Controller `Parent\Children::create()` : formulaire + upload avatar
+- **#54** - Controller `Parent\Children::edit()` : modification profil
+- **#55** - Controller `Parent\Children::delete()` : suppression profil
+- **#56** - Controller `Parent\Children::profile()` : profil detaille + stats
