@@ -79,3 +79,6 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#60** - Vue profil enfant detaille `parent/children/profile.php`
 - **#61** - Controller `Parent\Dashboard::index()` : stats rapides par enfant
 - **#62** - Vue dashboard parent `parent/dashboard.php`
+- **#63** - Model `ChildLevelProgressModel` : getProgressForChild(), unlockNextLevel()
+- **#64** - Model `ChildBadgeModel` : getBadgesForChild(), awardBadge()
+- **#65** - Model `BadgeModel` : getAll(), checkAndAward()
