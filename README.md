@@ -1,69 +1,65 @@
-# CodeIgniter 4 Application Starter
+# MathKids
 
-## What is CodeIgniter?
+Jeu interactif d'apprentissage des mathematiques pour enfants (4+ ans).
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Description
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+MathKids propose des exercices de mathematiques adaptes aux enfants, avec des niveaux progressifs et differents types d'exercices :
+- **Choix multiples** : l'enfant selectionne la bonne reponse parmi plusieurs options
+- **Saisie libre** : l'enfant tape sa reponse au clavier
+- **Glisser-deposer** : l'enfant deplace les elements pour former la bonne reponse
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Technologies
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- **Backend** : PHP 8.2+ avec CodeIgniter 4
+- **Frontend** : HTML5, CSS3, Bootstrap 5.3, jQuery 3.7+, jQuery UI 1.13+
+- **Base de donnees** : MySQL (utf8mb4)
+- **Serveur** : Apache (XAMPP)
 
-## Installation & updates
+## Fonctionnalites
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+- Systeme de niveaux dynamiques (geres par l'admin)
+- 3 types d'exercices : QCM, saisie libre, drag & drop
+- Suivi de progression par enfant
+- Systeme de badges et etoiles
+- Tableau de bord parent (gestion des profils enfants, suivi)
+- Panel admin (gestion utilisateurs, niveaux, exercices, statistiques)
+- Sons et animations pour encourager les enfants
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Roles
 
-## Setup
+| Role | Acces |
+|------|-------|
+| **Parent** | Inscription, gestion profils enfants, suivi progression |
+| **Admin** | Gestion utilisateurs, CRUD niveaux/exercices, statistiques |
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Installation
 
-## Important Change with index.php
+1. Cloner le depot
+2. Installer les dependances : `composer install`
+3. Copier `env` en `.env` et configurer la base de donnees
+4. Creer la base de donnees `mathkids_db`
+5. Lancer les migrations : `php spark migrate`
+6. Lancer les seeders : `php spark db:seed AllSeeder`
+7. Demarrer le serveur Apache via XAMPP
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Structure du projet
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+```
+app/
+  Controllers/       # Controleurs (Parent/, Admin/)
+  Models/            # Modeles Eloquent
+  Views/             # Vues (auth/, parent/, admin/, game/, layouts/)
+  Filters/           # Filtres de securite (Auth, Admin, Parent)
+  Database/          # Migrations et Seeders
+public/
+  css/               # Feuilles de style
+  js/                # Scripts JavaScript
+  images/            # Images et assets
+  sounds/            # Sons du jeu
+docs/                # Documentation du projet
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Licence
 
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Projet educatif.
