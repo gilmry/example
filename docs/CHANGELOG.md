@@ -208,3 +208,13 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#179** - Polish : validation upload images max 2MB (CI4 rules dans Exercises + Children)
 - **#180** - Polish : pages 404 et erreur stylisees (Fredoka One, gradient, bouton retour)
 - **#181** - Polish : .gitkeep pour dossiers writable/, uploads/, images/
+
+### Corrections post-deploiement
+- Fix `indexPage` vide pour URLs propres sans `index.php`
+- Ajout route `game/index/(:num)` manquante
+- Fix `Game::index()` : gestion childId null
+- Ajout bouton "Jouer !" au dashboard parent
+- Fix `baseUrl` non defini dans `play.php` (gameConfig deplace en section scripts)
+- Fix URLs AJAX jeu en kebab-case (next-exercise, check-answer, complete-session)
+- Ajout variables JS globales (baseUrl, csrfName, csrfHash) dans layout game
+- Remplacement CDN par assets vendor locaux (Bootstrap, jQuery, jQuery UI, DataTables) pour eviter blocage Tracking Prevention
