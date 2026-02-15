@@ -148,3 +148,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#125** - JS SoundManager : preload et lecture sons (victory, wrong, star_collect, click)
 - **#126** - JS drag & drop jQuery UI `public/js/drag-drop.js` : initDragDrop()
 - **#127** - Fichiers sons placeholder (victory, encouragement, wrong, star_collect, click)
+- **#128** - Logique systeme d'etoiles (calcul dans Game::checkAnswer + completeSession)
+- **#129** - Logique systeme de badges (BadgeModel::checkAndAward dans completeSession)
+- **#130** - Logique deverrouillage niveaux (ChildLevelProgressModel::unlockNextLevel)
+- **#131** - Flux AJAX complet : nextExercise → checkAnswer → completeSession
