@@ -74,4 +74,16 @@ class LevelModel extends Model
 
         return $levels;
     }
+
+    /**
+     * Retourne le prochain level_order disponible.
+     *
+     * @return int
+     */
+    public function getNextOrder(): int
+    {
+        $max = $this->selectMax('level_order')->first();
+
+        return ($max['level_order'] ?? 0) + 1;
+    }
 }

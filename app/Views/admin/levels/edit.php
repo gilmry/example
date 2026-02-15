@@ -47,9 +47,16 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Informations</label>
-                        <p class="text-muted">Difficulte : <?= $level['difficulty'] ?> | Ordre : <?= $level['level_order'] ?></p>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="difficulty" class="form-label fw-bold">Difficulte (1-10)</label>
+                            <input type="number" class="form-control form-mk" id="difficulty" name="difficulty"
+                                   value="<?= old('difficulty', $level['difficulty']) ?>" required min="1" max="10">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Ordre</label>
+                            <p class="form-control-plaintext"><?= $level['level_order'] ?></p>
+                        </div>
                     </div>
 
                     <div class="d-flex gap-2">

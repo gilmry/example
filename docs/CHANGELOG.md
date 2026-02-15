@@ -209,6 +209,14 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#180** - Polish : pages 404 et erreur stylisees (Fredoka One, gradient, bouton retour)
 - **#181** - Polish : .gitkeep pour dossiers writable/, uploads/, images/
 
+### Niveaux dynamiques (CRUD complet admin)
+- CRUD complet niveaux : creation, edition (difficulty editable), suppression (AJAX avec verification integrite), activation/desactivation
+- `LevelModel::getNextOrder()` pour auto-calculer l'ordre du prochain niveau
+- Vue creation niveau `admin/levels/create.php`
+- Boutons "Creer un niveau" et "Supprimer" dans la liste admin
+- Suppression protegee : refuse si des sessions de jeu referencent le niveau
+- Mise a jour WBS et CLAUDE.md : niveaux dynamiques au lieu de 5 niveaux statiques
+
 ### Corrections post-deploiement
 - Fix `indexPage` vide pour URLs propres sans `index.php`
 - Ajout route `game/index/(:num)` manquante

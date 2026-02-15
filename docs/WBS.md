@@ -157,16 +157,19 @@
 | 7.1.8 | Vue liste utilisateurs (DataTables) | `app/Views/admin/users/index.php` |
 | 7.1.9 | Vue détail utilisateur | `app/Views/admin/users/view.php` |
 
-### 7.2 Gestion des niveaux
+### 7.2 Gestion des niveaux (CRUD complet)
 
 | ID | Tâche | Fichier |
 |----|-------|---------|
-| 7.2.1 | Model `LevelModel` : getEnabledLevels(), getAllWithStats() | `app/Models/LevelModel.php` |
-| 7.2.2 | Controller `Admin\Levels::index()` : liste niveaux | `app/Controllers/Admin/Levels.php` |
-| 7.2.3 | Controller `Admin\Levels::edit()` : modifier niveau | `app/Controllers/Admin/Levels.php` |
-| 7.2.4 | Controller `Admin\Levels::toggleEnabled()` : activer/désactiver (AJAX) | `app/Controllers/Admin/Levels.php` |
-| 7.2.5 | Vue liste niveaux | `app/Views/admin/levels/index.php` |
-| 7.2.6 | Vue édition niveau | `app/Views/admin/levels/edit.php` |
+| 7.2.1 | Model `LevelModel` : getEnabledLevels(), getAllWithStats(), getNextOrder() | `app/Models/LevelModel.php` |
+| 7.2.2 | Controller `Admin\Levels::index()` : liste niveaux avec stats | `app/Controllers/Admin/Levels.php` |
+| 7.2.3 | Controller `Admin\Levels::create()` : création niveau (formulaire + validation) | `app/Controllers/Admin/Levels.php` |
+| 7.2.4 | Controller `Admin\Levels::edit()` : modification niveau | `app/Controllers/Admin/Levels.php` |
+| 7.2.5 | Controller `Admin\Levels::delete()` : suppression niveau (AJAX, avec vérification intégrité) | `app/Controllers/Admin/Levels.php` |
+| 7.2.6 | Controller `Admin\Levels::toggleEnabled()` : activer/désactiver (AJAX) | `app/Controllers/Admin/Levels.php` |
+| 7.2.7 | Vue liste niveaux (bouton créer + supprimer + toggle) | `app/Views/admin/levels/index.php` |
+| 7.2.8 | Vue création niveau | `app/Views/admin/levels/create.php` |
+| 7.2.9 | Vue édition niveau | `app/Views/admin/levels/edit.php` |
 
 ### 7.3 Gestion des exercices
 
@@ -197,17 +200,23 @@
 
 ---
 
-## 8. Moteur de jeu – Les 5 niveaux
+## 8. Moteur de jeu
 
-### Définition des niveaux (selon specs)
+### Niveaux dynamiques
 
-| Niveau | Nom | Difficulté | Type d'exercice | Âge cible |
-|--------|-----|-----------|----------------|-----------|
-| 1 | Reconnaissance des chiffres | 1 | `multiple_choice` | 4-5 ans |
-| 2 | Comptage d'objets | 2 | `multiple_choice`, `input` | 4-6 ans |
-| 3 | Comparaison de quantités (plus grand/plus petit) | 3 | `multiple_choice` | 5-7 ans |
-| 4 | Additions simples avec support visuel | 4 | `input`, `multiple_choice` | 5-8 ans |
-| 5 | Tri de formes géométriques | 5 | `drag_drop` (jQuery UI) | 5-8 ans |
+Les niveaux sont entièrement gérés par l'admin via le CRUD (section 7.2). L'admin crée autant de niveaux qu'il souhaite, y assigne des exercices, et les active/désactive librement. Le moteur de jeu charge dynamiquement les exercices du niveau choisi.
+
+**Types d'exercices supportés :**
+- `multiple_choice` : choix multiples (boutons)
+- `input` : saisie libre (champ numérique)
+- `drag_drop` : glisser-déposer (jQuery UI)
+
+**Niveaux d'exemple (seeder) :**
+1. Reconnaissance des chiffres (multiple_choice)
+2. Comptage d'objets (multiple_choice, input)
+3. Comparaison de quantités (multiple_choice)
+4. Additions simples (input, multiple_choice)
+5. Tri de formes géométriques (drag_drop)
 
 ### 8.1 Backend jeu
 

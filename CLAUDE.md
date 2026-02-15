@@ -42,16 +42,18 @@ Specs completes : `docs/specs.txt` | WBS : `docs/WBS.md`
 - Seeders dans `app/Database/Seeds/`
 - Toujours utiliser des FK avec contraintes
 
-## Les 5 niveaux de jeu
-1. Reconnaissance des chiffres (multiple_choice)
-2. Comptage d'objets (multiple_choice, input)
-3. Comparaison de quantites - plus grand/plus petit (multiple_choice)
-4. Additions simples avec support visuel (input, multiple_choice)
-5. Tri de formes geometriques (drag_drop avec jQuery UI)
+## Niveaux de jeu (dynamiques)
+Les niveaux sont geres dynamiquement par l'admin (CRUD complet : creer, modifier, supprimer, activer/desactiver).
+Chaque niveau contient des exercices de 3 types possibles :
+- `multiple_choice` : choix multiples (boutons)
+- `input` : saisie libre (champ numerique)
+- `drag_drop` : glisser-deposer (jQuery UI)
+
+Le seeder fournit 5 niveaux d'exemple, mais l'admin peut en creer autant qu'il veut.
 
 ## Roles
 - **Parent** : inscription, gestion profils enfants, suivi progression
-- **Admin** : gestion utilisateurs, CRUD exercices, statistiques globales (DataTables)
+- **Admin** : gestion utilisateurs, CRUD niveaux, CRUD exercices, statistiques globales (DataTables)
 
 ## Documentation
 - Dossier `docs/` miroir du projet : un fichier `.md` par fichier source

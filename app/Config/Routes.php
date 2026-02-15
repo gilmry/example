@@ -81,9 +81,12 @@ $routes->group('admin', ['filter' => ['auth', 'admin']], function ($routes) {
 
     // Gestion niveaux
     $routes->get('levels', 'Admin\Levels::index');
+    $routes->get('levels/create', 'Admin\Levels::create');
+    $routes->post('levels/create', 'Admin\Levels::create');
     $routes->get('levels/edit/(:num)', 'Admin\Levels::edit/$1');
     $routes->post('levels/edit/(:num)', 'Admin\Levels::edit/$1');
     $routes->post('levels/toggle-enabled/(:num)', 'Admin\Levels::toggleEnabled/$1');
+    $routes->post('levels/delete/(:num)', 'Admin\Levels::delete/$1');
 
     // Gestion exercices
     $routes->get('exercises', 'Admin\Exercises::index');

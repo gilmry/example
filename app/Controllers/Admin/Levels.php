@@ -8,8 +8,8 @@ use App\Models\LevelModel;
 /**
  * Levels Controller (Admin)
  *
- * Gere les niveaux de jeu : liste, edition,
- * activation/desactivation.
+ * CRUD complet des niveaux de jeu : liste, creation,
+ * edition, suppression, activation/desactivation.
  */
 class Levels extends BaseController
 {
@@ -20,7 +20,7 @@ class Levels extends BaseController
         $this->levelModel = new LevelModel();
     }
 
-    // ===================== LISTE (#85) =====================
+    // ===================== LISTE =====================
 
     /**
      * Liste de tous les niveaux avec stats.
@@ -34,7 +34,46 @@ class Levels extends BaseController
         ]);
     }
 
-    // ===================== EDITION (#86) =====================
+    // ===================== CREATION =====================
+
+    /**
+     * Formulaire de creation (GET) ou traitement (POST).
+     */
+    public function create()
+    {
+        if ($this->request->getMethod() === 'POST') {
+            $rules = [
+                'name'          => 'required|max_length[100]',
+                'description'   => 'permit_empty|max_length[500]',
+                'difficulty'    => 'required|integer|greater_than[0]|less_than_equal_to[10]',
+                'passing_score' => 'required|integer|greater_than[0]',
+                'min_age'       => 'required|integer|greater_than_equal_to[4]|less_than_equal_to[12]',
+            ];
+
+            if (! $this->validate($rules)) {
+                return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+            }
+
+            $this->levelModel->insert([
+                'name'          => $this->request->getPost('name'),
+                'description'   => $this->request->getPost('description'),
+                'difficulty'    => $this->request->getPost('difficulty'),
+                'level_order'   => $this->levelModel->getNextOrder(),
+                'passing_score' => $this->request->getPost('passing_score'),
+                'min_age'       => $this->request->getPost('min_age'),
+                'is_enabled'    => 1,
+            ]);
+
+            return redirect()->to('/admin/levels')
+                             ->with('success', 'Niveau cree avec succes.');
+        }
+
+        return view('admin/levels/create', [
+            'nextOrder' => $this->levelModel->getNextOrder(),
+        ]);
+    }
+
+    // ===================== EDITION =====================
 
     /**
      * Formulaire d'edition (GET) ou traitement (POST).
@@ -50,8 +89,9 @@ class Levels extends BaseController
             $rules = [
                 'name'          => 'required|max_length[100]',
                 'description'   => 'permit_empty|max_length[500]',
+                'difficulty'    => 'required|integer|greater_than[0]|less_than_equal_to[10]',
                 'passing_score' => 'required|integer|greater_than[0]',
-                'min_age'       => 'required|integer|greater_than_equal_to[4]',
+                'min_age'       => 'required|integer|greater_than_equal_to[4]|less_than_equal_to[12]',
             ];
 
             if (! $this->validate($rules)) {
@@ -61,6 +101,7 @@ class Levels extends BaseController
             $this->levelModel->update($id, [
                 'name'          => $this->request->getPost('name'),
                 'description'   => $this->request->getPost('description'),
+                'difficulty'    => $this->request->getPost('difficulty'),
                 'passing_score' => $this->request->getPost('passing_score'),
                 'min_age'       => $this->request->getPost('min_age'),
             ]);
@@ -72,7 +113,7 @@ class Levels extends BaseController
         return view('admin/levels/edit', ['level' => $level]);
     }
 
-    // ===================== TOGGLE ENABLED (#87) =====================
+    // ===================== TOGGLE ENABLED =====================
 
     /**
      * Active/desactive un niveau (AJAX POST).
@@ -96,5 +137,48 @@ class Levels extends BaseController
             'is_enabled' => $newStatus,
             'message'    => $newStatus ? 'Niveau active.' : 'Niveau desactive.',
         ]);
+    }
+
+    // ===================== SUPPRESSION =====================
+
+    /**
+     * Suppression d'un niveau (AJAX POST).
+     * Refuse si des sessions de jeu referencent ce niveau.
+     */
+    public function delete($id = null)
+    {
+        if (! $this->request->isAJAX()) {
+            return $this->response->setStatusCode(403);
+        }
+
+        $level = $this->levelModel->find($id);
+        if (! $level) {
+            return $this->response->setJSON(['success' => false, 'message' => 'Niveau non trouve.']);
+        }
+
+        $db = \Config\Database::connect();
+
+        // Verifier s'il y a des sessions de jeu liees
+        $sessionCount = $db->table('game_sessions')
+            ->where('level_id', $id)
+            ->countAllResults();
+
+        if ($sessionCount > 0) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Impossible de supprimer : ' . $sessionCount . ' session(s) de jeu liee(s) a ce niveau.',
+            ]);
+        }
+
+        // Supprimer les progressions enfant liees
+        $db->table('child_level_progress')->where('level_id', $id)->delete();
+
+        // Supprimer les exercices lies
+        $db->table('exercises')->where('level_id', $id)->delete();
+
+        // Supprimer le niveau
+        $this->levelModel->delete($id);
+
+        return $this->response->setJSON(['success' => true, 'message' => 'Niveau supprime.']);
     }
 }
