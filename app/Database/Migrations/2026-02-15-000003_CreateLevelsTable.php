@@ -61,7 +61,6 @@ class CreateLevelsTable extends Migration
         ]);
 
         $this->forge->addKey('id', true);
-        $this->forge->addUniqueKey('level_order');
         $this->forge->createTable('levels');
     }
 

@@ -105,6 +105,17 @@ class Levels extends BaseController
                 return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
             }
 
+            // Verifier si un autre niveau a deja cet ordre
+            $newOrder = $this->request->getPost('level_order');
+            $conflict = $this->levelModel->where('level_order', $newOrder)
+                                          ->where('id !=', $id)
+                                          ->first();
+            if ($conflict) {
+                return redirect()->back()->withInput()->with('errors', [
+                    'level_order' => 'Le niveau "' . $conflict['name'] . '" utilise deja l\'ordre ' . $newOrder . '.',
+                ]);
+            }
+
             $this->levelModel->update($id, [
                 'name'          => $this->request->getPost('name'),
                 'description'   => $this->request->getPost('description'),
