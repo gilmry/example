@@ -42,6 +42,13 @@
     <!-- Bootstrap 5.3 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Variables globales JS (CSRF + baseURL) -->
+    <script>
+        var baseUrl  = '<?= base_url() ?>/';
+        var csrfName = '<?= csrf_token() ?>';
+        var csrfHash = '<?= csrf_hash() ?>';
+    </script>
+
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

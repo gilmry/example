@@ -57,6 +57,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#42** - Vue formulaire connexion `auth/login.php`
 - **#43** - Vue mot de passe oublie `auth/forgot_password.php`
 - **#44** - Vue reinitialisation mot de passe `auth/reset_password.php`
+- **#45** - JS verification unicite email AJAX `public/js/auth.js` + variables CSRF dans layout auth
 
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
