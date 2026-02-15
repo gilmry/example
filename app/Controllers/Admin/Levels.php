@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Models\LevelModel;
+use App\Models\ChildLevelProgressModel;
 
 /**
  * Levels Controller (Admin)
@@ -63,6 +64,11 @@ class Levels extends BaseController
                 'min_age'       => $this->request->getPost('min_age'),
                 'is_enabled'    => 1,
             ]);
+
+            // Synchroniser la progression des enfants existants
+            $newLevelId = $this->levelModel->getInsertID();
+            $progressModel = new ChildLevelProgressModel();
+            $progressModel->syncProgressForLevel($newLevelId);
 
             return redirect()->to('/admin/levels')
                              ->with('success', 'Niveau cree avec succes.');
@@ -131,6 +137,12 @@ class Levels extends BaseController
 
         $newStatus = $level['is_enabled'] ? 0 : 1;
         $this->levelModel->update($id, ['is_enabled' => $newStatus]);
+
+        // Si on active le niveau, synchroniser la progression des enfants
+        if ($newStatus) {
+            $progressModel = new ChildLevelProgressModel();
+            $progressModel->syncProgressForLevel($id);
+        }
 
         return $this->response->setJSON([
             'success'    => true,

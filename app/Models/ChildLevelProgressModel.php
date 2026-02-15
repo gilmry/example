@@ -100,4 +100,74 @@ class ChildLevelProgressModel extends Model
             'updated_at'  => date('Y-m-d H:i:s'),
         ]);
     }
+
+    /**
+     * Synchronise la progression de tous les enfants pour un niveau
+     * qui vient d'etre active ou cree.
+     *
+     * - Si c'est le premier niveau (level_order le plus bas), deverrouille pour tous les enfants.
+     * - Sinon, deverrouille pour les enfants ayant complete le niveau precedent.
+     *
+     * @param int $levelId
+     */
+    public function syncProgressForLevel(int $levelId): void
+    {
+        $db = \Config\Database::connect();
+
+        $level = $db->table('levels')->where('id', $levelId)->get()->getRowArray();
+        if (! $level) {
+            return;
+        }
+
+        // Trouver le niveau precedent (par level_order)
+        $previousLevel = $db->table('levels')
+                            ->where('level_order <', $level['level_order'])
+                            ->where('is_enabled', 1)
+                            ->orderBy('level_order', 'DESC')
+                            ->limit(1)
+                            ->get()
+                            ->getRowArray();
+
+        // Tous les enfants existants
+        $children = $db->table('children')->select('id')->get()->getResultArray();
+
+        foreach ($children as $child) {
+            $childId = $child['id'];
+
+            // Verifier si une progression existe deja pour ce niveau
+            $existing = $this->where('child_id', $childId)
+                             ->where('level_id', $levelId)
+                             ->first();
+
+            $shouldUnlock = false;
+
+            if (! $previousLevel) {
+                // C'est le premier niveau actif : deverrouiller pour tous
+                $shouldUnlock = true;
+            } else {
+                // Verifier si l'enfant a complete le niveau precedent
+                $prevProgress = $this->where('child_id', $childId)
+                                     ->where('level_id', $previousLevel['id'])
+                                     ->first();
+
+                if ($prevProgress && $prevProgress['is_completed']) {
+                    $shouldUnlock = true;
+                }
+            }
+
+            if ($shouldUnlock && ! $existing) {
+                $this->insert([
+                    'child_id'    => $childId,
+                    'level_id'    => $levelId,
+                    'is_unlocked' => 1,
+                    'updated_at'  => date('Y-m-d H:i:s'),
+                ]);
+            } elseif ($shouldUnlock && $existing && ! $existing['is_unlocked']) {
+                $this->update($existing['id'], [
+                    'is_unlocked' => 1,
+                    'updated_at'  => date('Y-m-d H:i:s'),
+                ]);
+            }
+        }
+    }
 }
