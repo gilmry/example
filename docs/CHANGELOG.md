@@ -77,3 +77,5 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#58** - Vue creation enfant (formulaire + upload) `parent/children/create.php`
 - **#59** - Vue edition enfant `parent/children/edit.php`
 - **#60** - Vue profil enfant detaille `parent/children/profile.php`
+- **#61** - Controller `Parent\Dashboard::index()` : stats rapides par enfant
+- **#62** - Vue dashboard parent `parent/dashboard.php`
