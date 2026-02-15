@@ -92,4 +92,79 @@ class GameSessionModel extends Model
             'total_sessions' => 0,
         ];
     }
+
+    /**
+     * Recupere toutes les sessions d'un enfant.
+     *
+     * @param int $childId
+     * @return array
+     */
+    public function getSessionsByChild(int $childId): array
+    {
+        return $this->select('game_sessions.*, levels.name as level_name')
+                     ->join('levels', 'levels.id = game_sessions.level_id')
+                     ->where('game_sessions.child_id', $childId)
+                     ->orderBy('game_sessions.started_at', 'DESC')
+                     ->findAll();
+    }
+
+    /**
+     * Stats globales : total sessions, enfants actifs, taux moyen.
+     *
+     * @return array
+     */
+    public function getGlobalStats(): array
+    {
+        $db = \Config\Database::connect();
+
+        $stats = $db->table('game_sessions')
+            ->selectCount('id', 'total_sessions')
+            ->selectSum('correct_answers', 'total_correct')
+            ->selectSum('total_questions', 'total_questions')
+            ->where('completed_at IS NOT NULL')
+            ->get()
+            ->getRowArray();
+
+        $activeChildren = $db->table('game_sessions')
+            ->selectCount('child_id', 'count', true)
+            ->get()
+            ->getRowArray();
+
+        return [
+            'total_sessions'  => $stats['total_sessions'] ?? 0,
+            'total_correct'   => $stats['total_correct'] ?? 0,
+            'total_questions' => $stats['total_questions'] ?? 0,
+            'active_children' => $activeChildren['count'] ?? 0,
+            'global_rate'     => ($stats['total_questions'] ?? 0) > 0
+                ? round(($stats['total_correct'] / $stats['total_questions']) * 100)
+                : 0,
+        ];
+    }
+
+    /**
+     * Taux de reussite par niveau.
+     *
+     * @return array
+     */
+    public function getSuccessRateByLevel(): array
+    {
+        $db = \Config\Database::connect();
+
+        $results = $db->table('game_sessions')
+            ->select('levels.name as level_name, levels.level_order,
+                      SUM(game_sessions.correct_answers) as correct,
+                      SUM(game_sessions.total_questions) as total')
+            ->join('levels', 'levels.id = game_sessions.level_id')
+            ->where('game_sessions.completed_at IS NOT NULL')
+            ->groupBy('game_sessions.level_id')
+            ->orderBy('levels.level_order', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($results as &$r) {
+            $r['rate'] = $r['total'] > 0 ? round(($r['correct'] / $r['total']) * 100) : 0;
+        }
+
+        return $results;
+    }
 }

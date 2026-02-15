@@ -125,3 +125,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#104** - Vue stats globales `admin/stats/index.php`
 - **#105** - Vue stats par niveau `admin/stats/level_detail.php`
 - **#106** - JS DataTables init + toggles AJAX `public/js/admin-datatables.js`
+
+### Phase 8 - Moteur de jeu
+- **#107** - Model `GameSessionModel` enrichi : getSessionsByChild(), getGlobalStats(), getSuccessRateByLevel()
+- **#108** - Model `ExerciseAttemptModel` : create, getAttemptsBySession()
