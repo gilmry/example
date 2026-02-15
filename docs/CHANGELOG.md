@@ -73,3 +73,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#54** - Controller `Parent\Children::edit()` : modification profil
 - **#55** - Controller `Parent\Children::delete()` : suppression profil
 - **#56** - Controller `Parent\Children::profile()` : profil detaille + stats
+- **#57** - Vue liste enfants (cards) `parent/children/index.php`
+- **#58** - Vue creation enfant (formulaire + upload) `parent/children/create.php`
+- **#59** - Vue edition enfant `parent/children/edit.php`
+- **#60** - Vue profil enfant detaille `parent/children/profile.php`
