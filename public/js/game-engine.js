@@ -199,25 +199,25 @@ var GameEngine = {
         var $items = $('#dragItems').empty();
         var $targets = $('#dropTargets').empty();
 
-        if (!dragData || !dragData.items || !dragData.zones) return;
+        if (!dragData || !dragData.items || !dragData.targets) return;
 
-        // Creer les items draggables
+        // Creer les items draggables (melanges)
         var shuffledItems = dragData.items.slice();
         shuffledItems.sort(function () { return Math.random() - 0.5; });
 
         for (var i = 0; i < shuffledItems.length; i++) {
             var item = shuffledItems[i];
-            var $item = $('<div class="drag-item" data-zone="' + item.zone + '">' + item.label + '</div>');
+            var $item = $('<div class="drag-item" data-zone="' + item.id + '">' + item.label + '</div>');
             $items.append($item);
         }
 
         // Creer les zones droppables
-        for (var j = 0; j < dragData.zones.length; j++) {
-            var zone = dragData.zones[j];
-            var $col = $('<div class="col-md-' + Math.floor(12 / dragData.zones.length) + '"></div>');
-            var $target = $('<div class="drop-target" data-zone="' + zone.id + '">' +
-                '<span class="text-muted">' + zone.label + '</span></div>');
-            $col.append($target);
+        for (var j = 0; j < dragData.targets.length; j++) {
+            var target = dragData.targets[j];
+            var $col = $('<div class="col-md-' + Math.floor(12 / dragData.targets.length) + '"></div>');
+            var $zone = $('<div class="drop-target" data-zone="' + target.id + '">' +
+                '<span class="text-muted">' + target.label + '</span></div>');
+            $col.append($zone);
             $targets.append($col);
         }
 

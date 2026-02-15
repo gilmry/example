@@ -83,14 +83,26 @@
                         </div>
                     </div>
 
-                    <!-- Drag data (JSON) -->
+                    <!-- Drag & Drop : paires element/zone -->
                     <div id="dragGroup" style="display:none;">
-                        <div class="mb-3">
-                            <label for="drag_data" class="form-label fw-bold">Drag Data (JSON)</label>
-                            <textarea class="form-control" id="drag_data" name="drag_data" rows="5"
-                                      placeholder='{"items":[...],"zones":[...]}'><?= old('drag_data') ?></textarea>
-                            <small class="text-muted">Format JSON avec items et zones.</small>
+                        <input type="hidden" id="drag_data" name="drag_data" value="<?= old('drag_data') ?>">
+                        <label class="form-label fw-bold">Paires (element a deplacer → zone cible)</label>
+                        <small class="text-muted d-block mb-2">Ajoutez les elements que l'enfant devra glisser vers la bonne zone.</small>
+                        <div id="dragPairs">
+                            <div class="drag-pair row mb-2">
+                                <div class="col-5">
+                                    <input type="text" class="form-control drag-item-input" placeholder="Element (ex: Triangle)">
+                                </div>
+                                <div class="col-1 text-center pt-2">→</div>
+                                <div class="col-5">
+                                    <input type="text" class="form-control drag-target-input" placeholder="Zone (ex: 3 cotes)">
+                                </div>
+                                <div class="col-1">
+                                    <button type="button" class="btn btn-sm btn-outline-danger remove-pair" title="Supprimer">&times;</button>
+                                </div>
+                            </div>
                         </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="addPair">+ Ajouter une paire</button>
                     </div>
 
                     <div class="row">
@@ -135,11 +147,71 @@ $(document).ready(function () {
         if (type === 'drag_drop') {
             $('#optionsGroup').hide();
             $('#dragGroup').show();
+            $('#correct_answer').val('all_matched').closest('.mb-3').hide();
         } else {
             $('#optionsGroup').show();
             $('#dragGroup').hide();
+            $('#correct_answer').closest('.mb-3').show();
+            if ($('#correct_answer').val() === 'all_matched') {
+                $('#correct_answer').val('');
+            }
         }
     }).trigger('change');
+
+    // Ajouter une paire drag & drop
+    $('#addPair').on('click', function () {
+        var $pair = $('#dragPairs .drag-pair:first').clone();
+        $pair.find('input').val('');
+        $('#dragPairs').append($pair);
+    });
+
+    // Supprimer une paire
+    $(document).on('click', '.remove-pair', function () {
+        if ($('#dragPairs .drag-pair').length > 1) {
+            $(this).closest('.drag-pair').remove();
+        }
+    });
+
+    // Construire le JSON avant soumission
+    $('form').on('submit', function () {
+        if ($('#question_type').val() === 'drag_drop') {
+            var items = [];
+            var targets = [];
+            $('#dragPairs .drag-pair').each(function () {
+                var itemLabel = $.trim($(this).find('.drag-item-input').val());
+                var targetLabel = $.trim($(this).find('.drag-target-input').val());
+                if (itemLabel && targetLabel) {
+                    var id = itemLabel.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    items.push({ id: id, label: itemLabel });
+                    targets.push({ id: id, label: targetLabel });
+                }
+            });
+            $('#drag_data').val(JSON.stringify({ items: items, targets: targets }));
+            $('#correct_answer').val('all_matched');
+        }
+    });
+
+    // Si on revient avec old(), remplir les paires depuis le JSON
+    var existingData = $('#drag_data').val();
+    if (existingData) {
+        try {
+            var parsed = JSON.parse(existingData);
+            if (parsed.items && parsed.targets) {
+                $('#dragPairs').empty();
+                for (var i = 0; i < parsed.items.length; i++) {
+                    var $pair = $('<div class="drag-pair row mb-2">' +
+                        '<div class="col-5"><input type="text" class="form-control drag-item-input" placeholder="Element"></div>' +
+                        '<div class="col-1 text-center pt-2">→</div>' +
+                        '<div class="col-5"><input type="text" class="form-control drag-target-input" placeholder="Zone"></div>' +
+                        '<div class="col-1"><button type="button" class="btn btn-sm btn-outline-danger remove-pair">&times;</button></div>' +
+                        '</div>');
+                    $pair.find('.drag-item-input').val(parsed.items[i].label);
+                    $pair.find('.drag-target-input').val(parsed.targets[i].label);
+                    $('#dragPairs').append($pair);
+                }
+            }
+        } catch (e) {}
+    }
 });
 </script>
 <?= $this->endSection() ?>
