@@ -129,3 +129,9 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 ### Phase 8 - Moteur de jeu
 - **#107** - Model `GameSessionModel` enrichi : getSessionsByChild(), getGlobalStats(), getSuccessRateByLevel()
 - **#108** - Model `ExerciseAttemptModel` : create, getAttemptsBySession()
+- **#109** - Controller `Game::index()` : selection niveau (verrouille/deverrouille)
+- **#110** - Controller `Game::play($levelId)` : creer session, charger interface
+- **#111** - Controller `Game::nextExercise()` : AJAX → JSON exercice suivant
+- **#112** - Controller `Game::checkAnswer()` : AJAX → verification + feedback
+- **#113** - Controller `Game::completeSession()` : score final, badges, deverrouillage
+- **#114** - Controller `Game::results($sessionId)` : ecran resultats
