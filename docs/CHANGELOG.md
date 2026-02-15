@@ -64,3 +64,4 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#47** - Layout authentification `app/Views/layouts/auth.php`
 - **#48** - Layout jeu `app/Views/layouts/game.php`
 - **#49** - Theme CSS enfantin `public/css/mathkids.css`
+- **#50** - Personnalisation Bootstrap responsive (tablettes, mobile, petits mobiles)
