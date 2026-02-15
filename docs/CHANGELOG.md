@@ -135,3 +135,6 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#112** - Controller `Game::checkAnswer()` : AJAX → verification + feedback
 - **#113** - Controller `Game::completeSession()` : score final, badges, deverrouillage
 - **#114** - Controller `Game::results($sessionId)` : ecran resultats
+- **#115** - Vue selection de niveau `game/level_select.php`
+- **#116** - Vue interface de jeu `game/play.php`
+- **#117** - Vue resultats `game/results.php`
