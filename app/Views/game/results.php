@@ -74,8 +74,12 @@
                         <tr class="<?= $a['is_correct'] ? 'table-success' : 'table-danger' ?>">
                             <td><?= $i + 1 ?></td>
                             <td><?= esc(mb_substr($a['question_text'], 0, 50)) ?></td>
-                            <td><?= $a['answer_given'] === 'all_matched' ? 'Tout place' : esc($a['answer_given']) ?></td>
-                            <td><?= $a['correct_answer'] === 'all_matched' ? 'Glisser-deposer' : esc($a['correct_answer']) ?></td>
+                            <?php if ($a['question_type'] === 'drag_drop'): ?>
+                                <td colspan="2" class="text-center fst-italic">Glisser-deposer</td>
+                            <?php else: ?>
+                                <td><?= esc($a['answer_given']) ?></td>
+                                <td><?= esc($a['correct_answer']) ?></td>
+                            <?php endif; ?>
                             <td>
                                 <?php if ($a['is_correct']): ?>
                                     <span class="badge bg-success">Correct !</span>
