@@ -90,3 +90,4 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#71** - Vue detail niveau `parent/progression/level_detail.php`
 - **#72** - Vue historique scores `parent/progression/history.php`
 - **#73** - Vue collection badges `parent/progression/badges.php`
+- **#74** - JS graphiques de progression et interactions `public/js/parent-dashboard.js`
