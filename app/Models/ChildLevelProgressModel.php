@@ -43,12 +43,17 @@ class ChildLevelProgressModel extends Model
      */
     public function getProgressForChild(int $childId): array
     {
-        return $this->select('child_level_progress.*, levels.name as level_name, levels.description as level_description, levels.level_order, levels.passing_score')
-                     ->join('levels', 'levels.id = child_level_progress.level_id')
-                     ->where('child_level_progress.child_id', $childId)
-                     ->where('levels.is_enabled', 1)
-                     ->orderBy('levels.level_order', 'ASC')
-                     ->findAll();
+        $db = \Config\Database::connect();
+
+        $results = $db->table('levels')
+                      ->select('levels.id as level_id, levels.name as level_name, levels.description as level_description, levels.level_order, levels.passing_score, child_level_progress.id, child_level_progress.child_id, COALESCE(child_level_progress.best_score, 0) as best_score, COALESCE(child_level_progress.attempts_count, 0) as attempts_count, COALESCE(child_level_progress.is_unlocked, 0) as is_unlocked, COALESCE(child_level_progress.is_completed, 0) as is_completed, child_level_progress.first_completed_at, child_level_progress.updated_at')
+                      ->join('child_level_progress', "child_level_progress.level_id = levels.id AND child_level_progress.child_id = {$db->escape($childId)}", 'left')
+                      ->where('levels.is_enabled', 1)
+                      ->orderBy('levels.level_order', 'ASC')
+                      ->get()
+                      ->getResultArray();
+
+        return $results;
     }
 
     /**

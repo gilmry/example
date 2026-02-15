@@ -78,13 +78,23 @@ class Children extends BaseController
             $this->childModel->insert($data);
             $childId = $this->childModel->getInsertID();
 
-            // Deverrouiller le niveau 1 pour le nouvel enfant
-            $progressModel = new ChildLevelProgressModel();
-            $progressModel->insert([
-                'child_id'    => $childId,
-                'level_id'    => 1,
-                'is_unlocked' => 1,
-            ]);
+            // Deverrouiller le premier niveau actif pour le nouvel enfant
+            $db = \Config\Database::connect();
+            $firstLevel = $db->table('levels')
+                             ->where('is_enabled', 1)
+                             ->orderBy('level_order', 'ASC')
+                             ->limit(1)
+                             ->get()
+                             ->getRowArray();
+
+            if ($firstLevel) {
+                $progressModel = new ChildLevelProgressModel();
+                $progressModel->insert([
+                    'child_id'    => $childId,
+                    'level_id'    => $firstLevel['id'],
+                    'is_unlocked' => 1,
+                ]);
+            }
 
             return redirect()->to('/parent/children')
                              ->with('success', 'Profil enfant cree avec succes !');
