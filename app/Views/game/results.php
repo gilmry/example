@@ -74,8 +74,8 @@
                         <tr class="<?= $a['is_correct'] ? 'table-success' : 'table-danger' ?>">
                             <td><?= $i + 1 ?></td>
                             <td><?= esc(mb_substr($a['question_text'], 0, 50)) ?></td>
-                            <td><?= esc($a['answer_given']) ?></td>
-                            <td><?= esc($a['correct_answer']) ?></td>
+                            <td><?= $a['answer_given'] === 'all_matched' ? 'Tout place' : esc($a['answer_given']) ?></td>
+                            <td><?= $a['correct_answer'] === 'all_matched' ? 'Glisser-deposer' : esc($a['correct_answer']) ?></td>
                             <td>
                                 <?php if ($a['is_correct']): ?>
                                     <span class="badge bg-success">Correct !</span>
