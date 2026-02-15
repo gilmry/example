@@ -1,0 +1,48 @@
+# CHANGELOG - MathKids
+
+Toutes les modifications notables du projet sont documentees dans ce fichier.
+
+---
+
+## [Non publie]
+
+### Phase 1 - Gestion de projet
+- **#1** - Analyse des specs et redaction du WBS (`docs/WBS.md`)
+- **#2** - Definition de l'architecture MVC (CodeIgniter 4)
+- **#3** - Mise en place du versioning Git
+
+### Phase 2 - Environnement et infrastructure
+- **#4** - Installation CodeIgniter 4.7 via Composer
+- **#5** - Configuration `.env` (MySQL mathkids_db, development mode)
+- **#6** - Configuration `app/Config/App.php`
+- **#7** - Configuration `app/Config/Database.php`
+- **#8** - Creation de la base de donnees `mathkids_db` (utf8mb4)
+- **#9** - Integration Bootstrap 5.3 CSS/JS (via CDN)
+- **#10** - Integration jQuery 3.7+ (via CDN)
+- **#11** - Integration jQuery UI 1.13+ (via CDN)
+- **#12** - Integration DataTables jQuery plugin (via CDN)
+- **#13** - Creation arborescence dossiers assets (css, js, sounds, images, uploads)
+
+### Phase 3 - Base de donnees
+- **#14** - Migration table `users`
+- **#15** - Migration table `children`
+- **#16** - Migration table `levels`
+- **#17** - Migration table `exercises`
+- **#18** - Migration table `game_sessions`
+- **#19** - Migration table `exercise_attempts`
+- **#20** - Migration table `badges`
+- **#21** - Migration table `child_badges`
+- **#22** - Migration table `child_level_progress`
+- **#23** - Execution des migrations
+- **#24** - Seeder admin (admin@mathkids.com)
+- **#25** - Seeder 2 parents + 4 enfants
+- **#26** - Seeder 5 niveaux de jeu
+- **#27** - Seeder 45 exercices (10-12 par niveau)
+- **#28** - Seeder definitions des badges (9 badges)
+- **#29** - Seeder sessions de jeu demo
+
+### Phase 5 - Layouts et theme (partiel)
+- **#46** - Layout principal `app/Views/layouts/main.php`
+- **#47** - Layout authentification `app/Views/layouts/auth.php`
+- **#48** - Layout jeu `app/Views/layouts/game.php`
+- **#49** - Theme CSS enfantin `public/css/mathkids.css`

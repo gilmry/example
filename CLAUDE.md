@@ -63,8 +63,19 @@ Specs completes : `docs/specs.txt` | WBS : `docs/WBS.md`
 - Projet : https://github.com/users/monarebeh-code/projects/1
 - 181 issues organisees en 11 phases (voir WBS)
 
+## Cycle de travail obligatoire (a respecter pour CHAQUE issue)
+
+1. **Implementer** le code correspondant a l'issue
+2. **Commit** : un commit par issue, message referencant le numero d'issue (ex: `git commit -m "Closes #14 ..."`)
+3. **CHANGELOG** : mettre a jour `docs/CHANGELOG.md` avec l'entree correspondante
+4. **Fermer l'issue** : marquer l'issue GitHub comme fermee via `gh issue close <numero>`
+5. **Push** : pousser vers origin
+
+Ce cycle est **obligatoire** et ne doit jamais etre saute.
+
 ## Regles importantes
 - Ne jamais utiliser Git Bash (cygpath casse) — utiliser les outils Claude Code ou PowerShell
+- Utiliser `/c/xampp/php/php.exe` pour les commandes PHP (pas le PHP de Scoop)
 - AJAX pour : verification email inscription, verification reponses jeu, chargement exercice suivant, toggles admin
 - Sons dans `public/sounds/` : victory.mp3, encouragement.mp3, wrong.mp3, star_collect.mp3, click.mp3
 - Images dans `public/images/`, uploads dans `public/uploads/`
