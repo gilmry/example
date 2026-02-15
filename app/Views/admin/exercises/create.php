@@ -29,7 +29,7 @@
                             <select class="form-select form-mk" id="level_id" name="level_id" required>
                                 <option value="">Choisir le niveau</option>
                                 <?php foreach ($levels as $l): ?>
-                                    <option value="<?= $l['id'] ?>" <?= old('level_id') == $l['id'] ? 'selected' : '' ?>>
+                                    <option value="<?= $l['id'] ?>" <?= (old('level_id') ?: ($_GET['level_id'] ?? '')) == $l['id'] ? 'selected' : '' ?>>
                                         <?= esc($l['name']) ?>
                                     </option>
                                 <?php endforeach; ?>

@@ -55,7 +55,9 @@
                         <small class="text-muted">Score requis : <?= $level['passing_score'] ?> | Age min : <?= $level['min_age'] ?> ans</small>
                     </div>
 
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="<?= base_url('admin/exercises/create?level_id=' . $level['id']) ?>"
+                           class="btn btn-mk btn-mk-blue btn-sm">+ Exercice</a>
                         <a href="<?= base_url('admin/levels/edit/' . $level['id']) ?>"
                            class="btn btn-mk btn-mk-orange btn-sm">Modifier</a>
                         <button class="btn btn-outline-danger btn-sm btn-delete-level"
