@@ -152,3 +152,9 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#129** - Logique systeme de badges (BadgeModel::checkAndAward dans completeSession)
 - **#130** - Logique deverrouillage niveaux (ChildLevelProgressModel::unlockNextLevel)
 - **#131** - Flux AJAX complet : nextExercise → checkAnswer → completeSession
+
+### Phase 9 - Routing
+- **#132** - Routes auth/* publiques (register, login, check-email, forgot/reset-password, logout)
+- **#133** - Routes parent/* avec filtres auth + parent (dashboard, children CRUD, progression)
+- **#134** - Routes game/* avec filtres auth + parent (play, next-exercise, check-answer, complete, results)
+- **#135** - Routes admin/* avec filtres auth + admin (dashboard, users, levels, exercises, stats)
