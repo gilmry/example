@@ -14,11 +14,8 @@
             <?php $earned = in_array($badge['id'], $earnedIds); ?>
             <div class="col-6 col-md-4 col-lg-3">
                 <div class="card card-mk p-3 text-center <?= !$earned ? 'opacity-50' : '' ?>">
-                    <div class="mb-2">
-                        <img src="<?= base_url('images/badges/' . $badge['image']) ?>"
-                             alt="<?= esc($badge['name']) ?>"
-                             class="badge-mk <?= !$earned ? 'grayscale' : '' ?>"
-                             style="<?= !$earned ? 'filter: grayscale(100%);' : '' ?>">
+                    <div class="mb-2" style="font-size: 3.5rem; <?= !$earned ? 'filter: grayscale(100%); opacity: 0.5;' : '' ?>">
+                        <?= $badge['image'] ?>
                     </div>
                     <h6><?= esc($badge['name']) ?></h6>
                     <small class="text-muted"><?= esc($badge['description'] ?? '') ?></small>

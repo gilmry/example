@@ -224,15 +224,15 @@ class MathKidsSeeder extends Seeder
 
         // ===================== BADGES =====================
         $badges = [
-            ['name' => 'Champion Niveau 1', 'description' => 'Tu as termine le niveau Reconnaissance des chiffres !', 'image' => 'badge_level1.png', 'criteria_type' => 'level_complete', 'criteria_value' => 1, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Champion Niveau 2', 'description' => 'Tu as termine le niveau Comptage d\'objets !',          'image' => 'badge_level2.png', 'criteria_type' => 'level_complete', 'criteria_value' => 2, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Champion Niveau 3', 'description' => 'Tu as termine le niveau Comparaison de quantites !',    'image' => 'badge_level3.png', 'criteria_type' => 'level_complete', 'criteria_value' => 3, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Champion Niveau 4', 'description' => 'Tu as termine le niveau Additions simples !',           'image' => 'badge_level4.png', 'criteria_type' => 'level_complete', 'criteria_value' => 4, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Champion Niveau 5', 'description' => 'Tu as termine le niveau Tri de formes !',               'image' => 'badge_level5.png', 'criteria_type' => 'level_complete', 'criteria_value' => 5, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Collectionneur',    'description' => 'Tu as collecte 50 etoiles !',                           'image' => 'badge_50stars.png', 'criteria_type' => 'stars_count',    'criteria_value' => 50, 'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Super Star',        'description' => 'Tu as collecte 200 etoiles !',                          'image' => 'badge_200stars.png','criteria_type' => 'stars_count',    'criteria_value' => 200,'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'Score Parfait',     'description' => 'Tu as reussi un niveau sans aucune erreur !',           'image' => 'badge_perfect.png', 'criteria_type' => 'perfect_score',  'criteria_value' => 1,  'created_at' => date('Y-m-d H:i:s')],
-            ['name' => 'En Serie',          'description' => 'Tu as repondu correctement 10 fois de suite !',         'image' => 'badge_streak.png',  'criteria_type' => 'streak',         'criteria_value' => 10, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Champion Niveau 1', 'description' => 'Tu as termine le niveau Reconnaissance des chiffres !', 'image' => '🔢', 'criteria_type' => 'level_complete', 'criteria_value' => 1, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Champion Niveau 2', 'description' => 'Tu as termine le niveau Comptage d\'objets !',          'image' => '🧮', 'criteria_type' => 'level_complete', 'criteria_value' => 2, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Champion Niveau 3', 'description' => 'Tu as termine le niveau Comparaison de quantites !',    'image' => '⚖️', 'criteria_type' => 'level_complete', 'criteria_value' => 3, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Champion Niveau 4', 'description' => 'Tu as termine le niveau Additions simples !',           'image' => '➕', 'criteria_type' => 'level_complete', 'criteria_value' => 4, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Champion Niveau 5', 'description' => 'Tu as termine le niveau Tri de formes !',               'image' => '🔷', 'criteria_type' => 'level_complete', 'criteria_value' => 5, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Collectionneur',    'description' => 'Tu as collecte 50 etoiles !',                           'image' => '⭐', 'criteria_type' => 'stars_count',    'criteria_value' => 50, 'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Super Star',        'description' => 'Tu as collecte 200 etoiles !',                          'image' => '🌟', 'criteria_type' => 'stars_count',    'criteria_value' => 200,'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'Score Parfait',     'description' => 'Tu as reussi un niveau sans aucune erreur !',           'image' => '💯', 'criteria_type' => 'perfect_score',  'criteria_value' => 1,  'created_at' => date('Y-m-d H:i:s')],
+            ['name' => 'En Serie',          'description' => 'Tu as repondu correctement 10 fois de suite !',         'image' => '🔥', 'criteria_type' => 'streak',         'criteria_value' => 10, 'created_at' => date('Y-m-d H:i:s')],
         ];
         $this->db->table('badges')->insertBatch($badges);
 

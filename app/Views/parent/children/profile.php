@@ -81,8 +81,7 @@
                     <div class="d-flex flex-wrap gap-3 justify-content-center">
                         <?php foreach ($badges as $badge): ?>
                             <div class="text-center" title="<?= esc($badge['description']) ?>">
-                                <img src="<?= base_url('images/badges/' . $badge['image']) ?>"
-                                     alt="<?= esc($badge['name']) ?>" class="badge-mk">
+                                <span style="font-size: 2.5rem;"><?= $badge['image'] ?></span>
                                 <small class="d-block mt-1"><?= esc($badge['name']) ?></small>
                             </div>
                         <?php endforeach; ?>

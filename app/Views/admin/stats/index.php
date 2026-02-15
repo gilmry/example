@@ -6,7 +6,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>Statistiques globales</h2>
-        <a href="<?= base_url('admin/stats/exportCsv') ?>" class="btn btn-mk btn-mk-green">Exporter CSV</a>
+        <a href="<?= base_url('admin/stats/export-csv') ?>" class="btn btn-mk btn-mk-green">Exporter CSV</a>
     </div>
 
     <!-- Stats par niveau -->

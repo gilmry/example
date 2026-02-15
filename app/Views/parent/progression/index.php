@@ -97,9 +97,9 @@
 
     <!-- Liens rapides -->
     <div class="d-flex gap-2">
-        <a href="<?= base_url("parent/progression/history/{$child['id']}") ?>"
+        <a href="<?= base_url("parent/progression/{$child['id']}/history") ?>"
            class="btn btn-mk btn-mk-orange">Historique complet</a>
-        <a href="<?= base_url("parent/progression/badges/{$child['id']}") ?>"
+        <a href="<?= base_url("parent/progression/{$child['id']}/badges") ?>"
            class="btn btn-mk btn-mk-purple">Badges</a>
     </div>
 </div>
