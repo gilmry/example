@@ -54,8 +54,9 @@
                                    value="<?= old('difficulty', $level['difficulty']) ?>" required min="1" max="10">
                         </div>
                         <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">Ordre</label>
-                            <p class="form-control-plaintext"><?= $level['level_order'] ?></p>
+                            <label for="level_order" class="form-label fw-bold">Ordre</label>
+                            <input type="number" class="form-control form-mk" id="level_order" name="level_order"
+                                   value="<?= old('level_order', $level['level_order']) ?>" required min="1">
                         </div>
                     </div>
 

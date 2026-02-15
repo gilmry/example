@@ -98,6 +98,7 @@ class Levels extends BaseController
                 'difficulty'    => 'required|integer|greater_than[0]|less_than_equal_to[10]',
                 'passing_score' => 'required|integer|greater_than[0]',
                 'min_age'       => 'required|integer|greater_than_equal_to[4]|less_than_equal_to[12]',
+                'level_order'   => 'required|integer|greater_than[0]',
             ];
 
             if (! $this->validate($rules)) {
@@ -110,7 +111,12 @@ class Levels extends BaseController
                 'difficulty'    => $this->request->getPost('difficulty'),
                 'passing_score' => $this->request->getPost('passing_score'),
                 'min_age'       => $this->request->getPost('min_age'),
+                'level_order'   => $this->request->getPost('level_order'),
             ]);
+
+            // Synchroniser la progression apres changement d'ordre
+            $progressModel = new ChildLevelProgressModel();
+            $progressModel->syncProgressForLevel($id);
 
             return redirect()->to('/admin/levels')
                              ->with('success', 'Niveau mis a jour.');
