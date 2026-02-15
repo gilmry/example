@@ -44,6 +44,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 ### Phase 4 - Systeme d'authentification
 - **#30** - Model `UserModel` avec validation, findByEmail(), findByResetToken()
 - **#31** - Filtre `AuthFilter` : verifie session user_id + compte actif
+- **#32** - Filtre `AdminFilter` : verifie role === 'admin'
 
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
