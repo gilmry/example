@@ -65,3 +65,6 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#48** - Layout jeu `app/Views/layouts/game.php`
 - **#49** - Theme CSS enfantin `public/css/mathkids.css`
 - **#50** - Personnalisation Bootstrap responsive (tablettes, mobile, petits mobiles)
+
+### Phase 6 - Module Parent
+- **#51** - Model `ChildModel` : CRUD, getByParent(), updateStars()
