@@ -1,0 +1,31 @@
+Titre : MathKids – Jeu interactif d’apprentissage des mathématiques pour enfants
+Description succincte : Une application web éducative destinée aux enfants à partir de 4 ans. L’enfant progresse à travers 5 niveaux de jeux mathématiques : reconnaissance des chiffres, comptage d’objets, comparaison de quantités (plus grand/plus petit), additions simples avec support visuel, et tri de formes géométriques par glisser-déposer. Un système de récompenses (étoiles, badges) motive l’enfant tout au long de sa progression. Le parent peut créer un profil pour son enfant et suivre ses résultats via un tableau de progression. L’administrateur gère le contenu pédagogique et les statistiques.
+Rôles :
+User (Parent) : Pour utiliser l’application, il faudra être inscrit (email, mot de passe). Le parent crée un ou plusieurs profils enfants (prénom, âge, avatar via upload d’image). L’enfant accède aux jeux mathématiques, répond aux exercices et collecte des étoiles/badges. Le parent peut consulter le tableau de progression et les statistiques de son enfant.
+Admin : Gère les utilisateurs inscrits (validation, suppression). Crée, modifie et supprime les exercices et questions pour chaque niveau. Upload les images utilisées dans les jeux. Consulte les statistiques globales (nombre de joueurs, taux de réussite par niveau, temps moyen par exercice). Peut activer ou désactiver des niveaux.
+Fonctionnalités :
+Outre les fonctionnalités classiques basiques (inscription, connexion, reset password, gestion de profil avec upload d’image, CRUD exercices…) :
+•	5 niveaux de jeux mathématiques progressifs avec difficulté croissante
+•	Vérification des réponses en temps réel via AJAX (sans rechargement de page)
+•	Chargement dynamique de l’exercice suivant via AJAX
+•	Drag & drop pour le tri de formes géométriques (jQuery UI)
+•	Système de récompenses : étoiles collectées et badges débloqués selon les performances
+•	Tableau de progression de l’enfant avec historique des scores
+•	Affichage des statistiques avec plugin jQuery (DataTables) côté admin
+•	Feedbacks visuels et sonores adaptés aux enfants (animations jQuery, sons de victoire/encouragement)
+•	Vérification de l’unicité de l’email à l’inscription via AJAX
+•	Interface responsive et colorée, adaptée aux enfants (Bootstrap personnalisé)
+Suppléments optionnels :
+•	Mode multijoueur : deux enfants répondent en même temps et comparent leurs scores
+•	Élargir à d’autres matières (lecture, couleurs, langues…)
+•	Génération aléatoire d’exercices pour une rejouabilité infinie
+•	Mode « contrôle parental » avec limitation du temps de jeu
+•	Export des statistiques en PDF pour les parents
+
+
+
+Architecture : MVC avec php code igniter, frontend html5,css,js bootstrap avec parcimonie quand c'est uniquement nécessaire pour faciliter la mise en page,  latest Jquery et vanillaJS quand ne répond pas bien au usecase par jquery ou pour des adaptations
+Mysql comme db
+
+
+Très important un dossier miroir au dossier du projet dans le répertoire docs, avec un fichier MD par fichier présent dans le projet, chaque fichier du projet doit avoir son fichier MD dans lequel le fichier MD explique tout.Le code doit etre abondament documenté dans le ficher MD et dans le fichier de code.
