@@ -163,10 +163,10 @@ class Game extends BaseController
         // Ajouter les options pour QCM
         if ($exercise['question_type'] === 'multiple_choice') {
             $options = [];
-            if ($exercise['option_a']) $options[] = $exercise['option_a'];
-            if ($exercise['option_b']) $options[] = $exercise['option_b'];
-            if ($exercise['option_c']) $options[] = $exercise['option_c'];
-            if ($exercise['option_d']) $options[] = $exercise['option_d'];
+            if ($exercise['option_a'] !== null && $exercise['option_a'] !== '') $options[] = $exercise['option_a'];
+            if ($exercise['option_b'] !== null && $exercise['option_b'] !== '') $options[] = $exercise['option_b'];
+            if ($exercise['option_c'] !== null && $exercise['option_c'] !== '') $options[] = $exercise['option_c'];
+            if ($exercise['option_d'] !== null && $exercise['option_d'] !== '') $options[] = $exercise['option_d'];
             // Melanger les options
             shuffle($options);
             $data['options'] = $options;
