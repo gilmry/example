@@ -138,3 +138,13 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#115** - Vue selection de niveau `game/level_select.php`
 - **#116** - Vue interface de jeu `game/play.php`
 - **#117** - Vue resultats `game/results.php`
+- **#118** - JS GameEngine : initialisation, config, chargement exercice AJAX
+- **#119** - JS GameEngine : rendu MCQ (boutons choix multiples)
+- **#120** - JS GameEngine : rendu input (champ libre numerique)
+- **#121** - JS GameEngine : rendu drag & drop (zones + items)
+- **#122** - JS GameEngine : soumission reponse AJAX + feedback visuel/sonore
+- **#123** - JS GameEngine : barre de progression + transition exercice suivant
+- **#124** - JS GameEngine : ecran fin de partie + completion session AJAX
+- **#125** - JS SoundManager : preload et lecture sons (victory, wrong, star_collect, click)
+- **#126** - JS drag & drop jQuery UI `public/js/drag-drop.js` : initDragDrop()
+- **#127** - Fichiers sons placeholder (victory, encouragement, wrong, star_collect, click)
