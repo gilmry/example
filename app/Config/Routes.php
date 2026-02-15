@@ -56,6 +56,7 @@ $routes->group('parent', ['filter' => ['auth', 'parent']], function ($routes) {
 // #134 - Filtre auth + parent : le jeu est accessible aux parents (qui choisissent l'enfant)
 $routes->group('game', ['filter' => ['auth', 'parent']], function ($routes) {
     $routes->get('/', 'Game::index');
+    $routes->get('index/(:num)', 'Game::index/$1');
     $routes->get('play/(:num)', 'Game::play/$1');
     $routes->post('next-exercise', 'Game::nextExercise');
     $routes->post('check-answer', 'Game::checkAnswer');

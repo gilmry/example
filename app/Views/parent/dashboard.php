@@ -74,6 +74,14 @@
                             </div>
                         </div>
 
+                        <!-- Bouton Jouer -->
+                        <div class="mb-3">
+                            <a href="<?= base_url('game/index/' . $child['id']) ?>"
+                               class="btn btn-mk btn-mk-green btn-lg w-100">
+                                Jouer !
+                            </a>
+                        </div>
+
                         <!-- Actions -->
                         <div class="d-flex gap-2">
                             <a href="<?= base_url('parent/children/profile/' . $child['id']) ?>"

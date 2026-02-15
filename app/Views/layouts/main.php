@@ -6,11 +6,11 @@
     <title>MathKids - <?= $this->renderSection('title') ?></title>
 
     <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= base_url('vendor/css/bootstrap.min.css') ?>" rel="stylesheet">
     <!-- jQuery UI CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/jquery-ui@1.13.3/dist/themes/base/jquery-ui.min.css" rel="stylesheet">
+    <link href="<?= base_url('vendor/css/jquery-ui.min.css') ?>" rel="stylesheet">
     <!-- DataTables CSS -->
-    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="<?= base_url('vendor/css/dataTables.bootstrap5.min.css') ?>" rel="stylesheet">
     <!-- MathKids CSS -->
     <link href="<?= base_url('css/mathkids.css') ?>" rel="stylesheet">
 
@@ -79,14 +79,14 @@
     </footer>
 
     <!-- jQuery -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="<?= base_url('vendor/js/jquery.min.js') ?>"></script>
     <!-- jQuery UI -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.13.3/dist/jquery-ui.min.js"></script>
+    <script src="<?= base_url('vendor/js/jquery-ui.min.js') ?>"></script>
     <!-- Bootstrap 5.3 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= base_url('vendor/js/bootstrap.bundle.min.js') ?>"></script>
     <!-- DataTables JS -->
-    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="<?= base_url('vendor/js/jquery.dataTables.min.js') ?>"></script>
+    <script src="<?= base_url('vendor/js/dataTables.bootstrap5.min.js') ?>"></script>
 
     <!-- Variables globales JS -->
     <script>

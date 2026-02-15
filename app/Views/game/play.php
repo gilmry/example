@@ -62,15 +62,22 @@
     </div>
 </div>
 
-<!-- Donnees pour le JS -->
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
 <script>
     var gameConfig = {
         sessionId: <?= $sessionId ?>,
         totalQuestions: <?= $totalQuestions ?>,
-        nextExerciseUrl: baseUrl + 'game/nextExercise',
-        checkAnswerUrl: baseUrl + 'game/checkAnswer',
-        completeSessionUrl: baseUrl + 'game/completeSession',
+        nextExerciseUrl: baseUrl + 'game/next-exercise',
+        checkAnswerUrl: baseUrl + 'game/check-answer',
+        completeSessionUrl: baseUrl + 'game/complete-session',
         resultsUrl: baseUrl + 'game/results/'
     };
+    // Demarrer le jeu quand tout est pret
+    $(document).ready(function() {
+        GameEngine.init(gameConfig);
+    });
 </script>
+<script src="<?= base_url('js/drag-drop.js') ?>"></script>
 <?= $this->endSection() ?>

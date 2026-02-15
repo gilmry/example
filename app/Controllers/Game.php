@@ -26,6 +26,10 @@ class Game extends BaseController
      */
     public function index($childId = null)
     {
+        if (! $childId) {
+            return redirect()->to('/parent/dashboard');
+        }
+
         $childModel = new ChildModel();
         $child = $childModel->find($childId);
 

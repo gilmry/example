@@ -6,7 +6,7 @@
     <title>MathKids - <?= $this->renderSection('title') ?></title>
 
     <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= base_url('vendor/css/bootstrap.min.css') ?>" rel="stylesheet">
     <!-- MathKids CSS -->
     <link href="<?= base_url('css/mathkids.css') ?>" rel="stylesheet">
 </head>
@@ -38,9 +38,9 @@
     </div>
 
     <!-- jQuery -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="<?= base_url('vendor/js/jquery.min.js') ?>"></script>
     <!-- Bootstrap 5.3 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?= base_url('vendor/js/bootstrap.bundle.min.js') ?>"></script>
 
     <!-- Variables globales JS (CSRF + baseURL) -->
     <script>
