@@ -95,3 +95,10 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 ### Phase 7 - Module Admin
 - **#75** - Controller `Admin\Dashboard::index()` : stats globales
 - **#76** - Vue dashboard admin `admin/dashboard.php`
+- **#77** - Controller `Admin\Users::index()` : page liste DataTables
+- **#78** - Controller `Admin\Users::ajaxList()` : JSON server-side DataTables
+- **#79** - Controller `Admin\Users::view()` : detail utilisateur + enfants
+- **#80** - Controller `Admin\Users::toggleActive()` : activer/desactiver AJAX
+- **#81** - Controller `Admin\Users::delete()` : suppression utilisateur
+- **#82** - Vue liste utilisateurs DataTables `admin/users/index.php`
+- **#83** - Vue detail utilisateur `admin/users/view.php`
