@@ -36,6 +36,7 @@
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/dashboard') ?>">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/users') ?>">Utilisateurs</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/levels') ?>">Niveaux</a></li>
+                            <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/exercises') ?>">Exercices</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/stats') ?>">Statistiques</a></li>
                         <?php endif; ?>
                         <li class="nav-item">
