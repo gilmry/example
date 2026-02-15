@@ -91,3 +91,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#72** - Vue historique scores `parent/progression/history.php`
 - **#73** - Vue collection badges `parent/progression/badges.php`
 - **#74** - JS graphiques de progression et interactions `public/js/parent-dashboard.js`
+
+### Phase 7 - Module Admin
+- **#75** - Controller `Admin\Dashboard::index()` : stats globales
+- **#76** - Vue dashboard admin `admin/dashboard.php`
