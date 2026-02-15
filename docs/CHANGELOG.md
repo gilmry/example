@@ -108,3 +108,13 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#87** - Controller `Admin\Levels::toggleEnabled()` : activer/desactiver AJAX
 - **#88** - Vue liste niveaux `admin/levels/index.php`
 - **#89** - Vue edition niveau `admin/levels/edit.php`
+- **#90** - Model `ExerciseModel` : getByLevel(), getActiveByLevel(), getRandomForLevel()
+- **#91** - Controller `Admin\Exercises::index()` : page liste DataTables
+- **#92** - Controller `Admin\Exercises::ajaxList()` : JSON server-side avec filtre niveau
+- **#93** - Controller `Admin\Exercises::create()` : creation (upload image + JSON drag_data)
+- **#94** - Controller `Admin\Exercises::edit()` : modification exercice
+- **#95** - Controller `Admin\Exercises::delete()` : suppression AJAX
+- **#96** - Controller `Admin\Exercises::toggleActive()` : activer/desactiver AJAX
+- **#97** - Vue liste exercices DataTables `admin/exercises/index.php`
+- **#98** - Vue creation exercice `admin/exercises/create.php`
+- **#99** - Vue edition exercice `admin/exercises/edit.php`
