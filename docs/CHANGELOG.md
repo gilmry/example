@@ -86,3 +86,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#67** - Controller `Parent\Progression::levelDetail()` : detail par niveau
 - **#68** - Controller `Parent\Progression::history()` : historique des scores
 - **#69** - Controller `Parent\Progression::badges()` : collection badges
+- **#70** - Vue progression overview `parent/progression/index.php`
+- **#71** - Vue detail niveau `parent/progression/level_detail.php`
+- **#72** - Vue historique scores `parent/progression/history.php`
+- **#73** - Vue collection badges `parent/progression/badges.php`
