@@ -13,7 +13,9 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 // ===================== PAGE D'ACCUEIL =====================
-$routes->get('/', 'Home::index');
+$routes->get('/', static function () {
+    return redirect()->to('/auth/login');
+});
 
 // ===================== ROUTES AUTH (PUBLIQUES) =====================
 // #132 - Pas de filtre : accessibles sans connexion
