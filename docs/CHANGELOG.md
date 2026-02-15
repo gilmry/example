@@ -118,3 +118,10 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#97** - Vue liste exercices DataTables `admin/exercises/index.php`
 - **#98** - Vue creation exercice `admin/exercises/create.php`
 - **#99** - Vue edition exercice `admin/exercises/edit.php`
+- **#100** - Controller `Admin\Stats::index()` : stats globales par niveau + top enfants
+- **#101** - Controller `Admin\Stats::ajaxGlobalStats()` : JSON stats AJAX
+- **#102** - Controller `Admin\Stats::levelStats()` : stats detaillees par niveau
+- **#103** - Controller `Admin\Stats::exportCsv()` : export CSV des sessions
+- **#104** - Vue stats globales `admin/stats/index.php`
+- **#105** - Vue stats par niveau `admin/stats/level_detail.php`
+- **#106** - JS DataTables init + toggles AJAX `public/js/admin-datatables.js`
