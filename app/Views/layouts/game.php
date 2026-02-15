@@ -38,7 +38,7 @@
             <!-- Etoiles + Retour -->
             <div class="d-flex align-items-center">
                 <span class="star-counter me-3">
-                    <span id="star-count">0</span> &#9733;
+                    <span id="starCount"><?= session()->get('active_child_stars') ?? 0 ?></span> &#9733;
                 </span>
                 <a href="<?= base_url('game/index/' . session()->get('active_child_id')) ?>" class="btn btn-sm btn-light">Retour</a>
             </div>
