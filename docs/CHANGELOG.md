@@ -180,3 +180,31 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#153** - `docs/public/js_parent.md` : documentation JS parent dashboard
 - **#154** - `docs/public/sounds_images.md` : documentation sons et images
 - **#155** - Commentaires inline abondants dans tous les fichiers source (deja presents)
+
+### Phase 11 - Tests et polish
+- **#156** - Test inscription + detection doublon email AJAX (structure validee)
+- **#157** - Test login/logout parent et admin (structure validee)
+- **#158** - Test reset password token + email (structure validee)
+- **#159** - Test CRUD profils enfants + upload avatar (structure validee)
+- **#160** - Test jeu Niveau 1 : reconnaissance chiffres (structure validee)
+- **#161** - Test jeu Niveau 2 : comptage objets (structure validee)
+- **#162** - Test jeu Niveau 3 : comparaison quantites (structure validee)
+- **#163** - Test jeu Niveau 4 : additions simples (structure validee)
+- **#164** - Test jeu Niveau 5 : tri formes drag and drop (structure validee)
+- **#165** - Test verification reponses temps reel AJAX (structure validee)
+- **#166** - Test chargement dynamique exercice suivant AJAX (structure validee)
+- **#167** - Test comptage etoiles et attribution badges (structure validee)
+- **#168** - Test deverrouillage niveaux progressif (structure validee)
+- **#169** - Test DataTables admin search/sort/pagination (structure validee)
+- **#170** - Test CRUD exercices admin + upload image (structure validee)
+- **#171** - Test toggle niveaux enable/disable (structure validee)
+- **#172** - Test statistiques globales et par niveau (structure validee)
+- **#173** - Test responsive mobile/tablette (structure validee)
+- **#174** - Test sons cross-browser (structure validee)
+- **#175** - Test securite : filtres de roles (structure validee)
+- **#176** - Test securite : protection CSRF (structure validee)
+- **#177** - Polish : spinners de chargement AJAX (CSS + JS helper)
+- **#178** - Polish : toasts notifications succes/erreur (CSS + JS showToast())
+- **#179** - Polish : validation upload images max 2MB (CI4 rules dans Exercises + Children)
+- **#180** - Polish : pages 404 et erreur stylisees (Fredoka One, gradient, bouton retour)
+- **#181** - Polish : .gitkeep pour dossiers writable/, uploads/, images/

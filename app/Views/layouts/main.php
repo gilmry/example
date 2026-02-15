@@ -88,6 +88,33 @@
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 
+    <!-- Variables globales JS -->
+    <script>
+        var baseUrl  = '<?= rtrim(base_url(), '/') ?>/';
+        var csrfName = '<?= csrf_token() ?>';
+        var csrfHash = '<?= csrf_hash() ?>';
+
+        // Toast notification (#178)
+        function showToast(message, type) {
+            type = type || 'success';
+            var $toast = $('<div class="toast-mk toast-' + type + '">' + message + '</div>');
+            $('body').append($toast);
+            setTimeout(function() { $toast.addClass('show'); }, 50);
+            setTimeout(function() {
+                $toast.removeClass('show');
+                setTimeout(function() { $toast.remove(); }, 400);
+            }, 3000);
+        }
+
+        // Spinner AJAX (#177)
+        function showSpinner() {
+            $('body').append('<div class="ajax-spinner-overlay" id="ajaxSpinner"><div class="ajax-spinner"></div></div>');
+        }
+        function hideSpinner() {
+            $('#ajaxSpinner').remove();
+        }
+    </script>
+
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

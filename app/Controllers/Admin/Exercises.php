@@ -157,9 +157,12 @@ class Exercises extends BaseController
                 'is_active'      => 1,
             ];
 
-            // Upload image optionnel
+            // Upload image optionnel avec validation (#179)
             $image = $this->request->getFile('image');
             if ($image && $image->isValid() && ! $image->hasMoved()) {
+                if (! $this->validate(['image' => 'uploaded[image]|is_image[image]|max_size[image,2048]'])) {
+                    return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+                }
                 $newName = $image->getRandomName();
                 $image->move(FCPATH . 'images', $newName);
                 $data['image'] = $newName;
@@ -220,9 +223,12 @@ class Exercises extends BaseController
                 'time_limit'     => $this->request->getPost('time_limit') ?: null,
             ];
 
-            // Upload image
+            // Upload image avec validation (#179)
             $image = $this->request->getFile('image');
             if ($image && $image->isValid() && ! $image->hasMoved()) {
+                if (! $this->validate(['image' => 'uploaded[image]|is_image[image]|max_size[image,2048]'])) {
+                    return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+                }
                 if ($exercise['image'] && file_exists(FCPATH . 'images/' . $exercise['image'])) {
                     unlink(FCPATH . 'images/' . $exercise['image']);
                 }
