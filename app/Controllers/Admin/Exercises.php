@@ -44,10 +44,6 @@ class Exercises extends BaseController
      */
     public function ajaxList()
     {
-        if (! $this->request->isAJAX()) {
-            return $this->response->setStatusCode(403);
-        }
-
         $db = \Config\Database::connect();
 
         $draw    = intval($this->request->getVar('draw'));

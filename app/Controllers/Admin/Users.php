@@ -39,10 +39,6 @@ class Users extends BaseController
      */
     public function ajaxList()
     {
-        if (! $this->request->isAJAX()) {
-            return $this->response->setStatusCode(403);
-        }
-
         $db = \Config\Database::connect();
 
         // Parametres DataTables

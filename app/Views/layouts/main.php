@@ -28,11 +28,11 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto">
                     <?php if (session()->get('user_id')): ?>
-                        <?php if (session()->get('role') === 'parent'): ?>
+                        <?php if (session()->get('user_role') === 'parent'): ?>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('parent/dashboard') ?>">Tableau de bord</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('parent/children') ?>">Mes enfants</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('game') ?>">Jouer</a></li>
-                        <?php elseif (session()->get('role') === 'admin'): ?>
+                        <?php elseif (session()->get('user_role') === 'admin'): ?>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/dashboard') ?>">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/users') ?>">Utilisateurs</a></li>
                             <li class="nav-item"><a class="nav-link" href="<?= base_url('admin/levels') ?>">Niveaux</a></li>
@@ -41,7 +41,7 @@
                         <?php endif; ?>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= base_url('auth/logout') ?>">
-                                Deconnexion (<?= esc(session()->get('first_name')) ?>)
+                                Deconnexion (<?= esc(session()->get('user_name')) ?>)
                             </a>
                         </li>
                     <?php else: ?>
