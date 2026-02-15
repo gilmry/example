@@ -52,10 +52,11 @@ $(document).ready(function () {
         processing: true,
         serverSide: true,
         ajax: {
-            url: baseUrl + 'admin/exercises/ajaxList',
-            type: 'GET',
+            url: baseUrl + 'admin/exercises/ajax-list',
+            type: 'POST',
             data: function (d) {
                 d.level_id = $('#levelFilter').val();
+                d[csrfName] = csrfHash;
             }
         },
         columns: [
@@ -91,7 +92,16 @@ $(document).ready(function () {
             }
         ],
         language: {
-            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json'
+            processing: "Traitement...",
+            search: "Rechercher :",
+            lengthMenu: "Afficher _MENU_ elements",
+            info: "_START_ a _END_ sur _TOTAL_ elements",
+            infoEmpty: "Aucun element",
+            infoFiltered: "(filtre sur _MAX_ elements)",
+            loadingRecords: "Chargement...",
+            zeroRecords: "Aucun element correspondant",
+            emptyTable: "Aucune donnee disponible",
+            paginate: { first: "Premier", previous: "Precedent", next: "Suivant", last: "Dernier" }
         },
         order: [[0, 'asc']]
     });
@@ -106,7 +116,7 @@ $(document).ready(function () {
         var id = $(this).data('id');
         var $toggle = $(this);
         $.ajax({
-            url: baseUrl + 'admin/exercises/toggleActive/' + id,
+            url: baseUrl + 'admin/exercises/toggle-active/' + id,
             type: 'POST',
             data: { [csrfName]: csrfHash },
             dataType: 'json',

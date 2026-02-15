@@ -50,11 +50,11 @@ class Exercises extends BaseController
 
         $db = \Config\Database::connect();
 
-        $draw    = intval($this->request->getGet('draw'));
-        $start   = intval($this->request->getGet('start'));
-        $length  = intval($this->request->getGet('length'));
-        $search  = $this->request->getGet('search')['value'] ?? '';
-        $levelId = $this->request->getGet('level_id') ?? '';
+        $draw    = intval($this->request->getVar('draw'));
+        $start   = intval($this->request->getVar('start'));
+        $length  = intval($this->request->getVar('length'));
+        $search  = $this->request->getVar('search')['value'] ?? '';
+        $levelId = $this->request->getVar('level_id') ?? '';
 
         // Builder
         $builder = $db->table('exercises')

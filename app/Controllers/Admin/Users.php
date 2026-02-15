@@ -46,11 +46,11 @@ class Users extends BaseController
         $db = \Config\Database::connect();
 
         // Parametres DataTables
-        $draw   = intval($this->request->getGet('draw'));
-        $start  = intval($this->request->getGet('start'));
-        $length = intval($this->request->getGet('length'));
-        $search = $this->request->getGet('search')['value'] ?? '';
-        $order  = $this->request->getGet('order') ?? [];
+        $draw   = intval($this->request->getVar('draw'));
+        $start  = intval($this->request->getVar('start'));
+        $length = intval($this->request->getVar('length'));
+        $search = $this->request->getVar('search')['value'] ?? '';
+        $order  = $this->request->getVar('order') ?? [];
 
         // Colonnes pour le tri
         $columns = ['id', 'first_name', 'email', 'role', 'is_active', 'created_at'];

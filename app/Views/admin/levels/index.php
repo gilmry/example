@@ -79,7 +79,7 @@ $(document).ready(function () {
         var levelId = $(this).data('id');
         var $toggle = $(this);
         $.ajax({
-            url: baseUrl + 'admin/levels/toggleEnabled/' + levelId,
+            url: baseUrl + 'admin/levels/toggle-enabled/' + levelId,
             type: 'POST',
             data: { [csrfName]: csrfHash },
             dataType: 'json',
