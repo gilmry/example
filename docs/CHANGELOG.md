@@ -41,6 +41,9 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#28** - Seeder definitions des badges (9 badges)
 - **#29** - Seeder sessions de jeu demo
 
+### Phase 4 - Systeme d'authentification
+- **#30** - Model `UserModel` avec validation, findByEmail(), findByResetToken()
+
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
 - **#47** - Layout authentification `app/Views/layouts/auth.php`
