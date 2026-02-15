@@ -53,6 +53,10 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#38** - Controller `Auth::logout()` : destruction session
 - **#39** - Controller `Auth::forgotPassword()` : generation token + lien reinitialisation
 - **#40** - Controller `Auth::resetPassword()` : validation token + mise a jour password
+- **#41** - Vue formulaire inscription `auth/register.php`
+- **#42** - Vue formulaire connexion `auth/login.php`
+- **#43** - Vue mot de passe oublie `auth/forgot_password.php`
+- **#44** - Vue reinitialisation mot de passe `auth/reset_password.php`
 
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
