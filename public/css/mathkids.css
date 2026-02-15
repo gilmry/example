@@ -1,0 +1,268 @@
+/* ==========================================================================
+   MathKids - Theme principal
+   Police: Fredoka One (Google Fonts)
+   Palette: bleu #4A90D9, vert #7ED321, orange #F5A623, rouge #D0021B, violet #9013FE
+   ========================================================================== */
+
+/* ---------- Import police ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap');
+
+/* ---------- Variables ---------- */
+:root {
+    --mk-blue: #4A90D9;
+    --mk-green: #7ED321;
+    --mk-orange: #F5A623;
+    --mk-red: #D0021B;
+    --mk-purple: #9013FE;
+    --mk-yellow: #F8E71C;
+    --mk-pink: #FF6B9D;
+    --mk-bg: #F0F4FF;
+    --mk-font-title: 'Fredoka One', cursive;
+    --mk-font-body: 'Nunito', sans-serif;
+    --mk-radius: 25px;
+    --mk-radius-sm: 15px;
+}
+
+/* ---------- Base ---------- */
+body {
+    font-family: var(--mk-font-body);
+    background-color: var(--mk-bg);
+    color: #333;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--mk-font-title);
+}
+
+/* ---------- Boutons enfantins ---------- */
+.btn-mk {
+    border-radius: var(--mk-radius);
+    padding: 12px 30px;
+    font-family: var(--mk-font-title);
+    font-size: 1.1rem;
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.btn-mk:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-mk:active {
+    transform: scale(0.95);
+}
+
+.btn-mk-blue { background-color: var(--mk-blue); color: #fff; }
+.btn-mk-green { background-color: var(--mk-green); color: #fff; }
+.btn-mk-orange { background-color: var(--mk-orange); color: #fff; }
+.btn-mk-red { background-color: var(--mk-red); color: #fff; }
+.btn-mk-purple { background-color: var(--mk-purple); color: #fff; }
+
+/* ---------- Cards ---------- */
+.card-mk {
+    border-radius: var(--mk-radius-sm);
+    border: 3px solid #e0e0e0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+
+.card-mk:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-mk {
+    background: linear-gradient(135deg, var(--mk-blue), var(--mk-purple));
+    padding: 10px 20px;
+}
+
+.navbar-mk .navbar-brand {
+    font-family: var(--mk-font-title);
+    font-size: 1.5rem;
+    color: #fff !important;
+}
+
+.navbar-mk .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600;
+}
+
+.navbar-mk .nav-link:hover {
+    color: #fff !important;
+}
+
+/* ---------- Jeu - Compteur etoiles ---------- */
+.star-counter {
+    font-family: var(--mk-font-title);
+    font-size: 1.5rem;
+    color: var(--mk-yellow);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.star-counter img {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+}
+
+/* ---------- Jeu - Feedback animations ---------- */
+.correct-glow {
+    animation: correctGlow 0.5s ease;
+}
+
+@keyframes correctGlow {
+    0% { box-shadow: 0 0 0 rgba(126, 211, 33, 0); }
+    50% { box-shadow: 0 0 30px rgba(126, 211, 33, 0.6); }
+    100% { box-shadow: 0 0 0 rgba(126, 211, 33, 0); }
+}
+
+.wrong-shake {
+    animation: wrongShake 0.4s ease;
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* ---------- Etoile volante ---------- */
+.flying-star {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 40px;
+    height: 40px;
+}
+
+/* ---------- Niveau verrouille ---------- */
+.level-locked {
+    opacity: 0.5;
+    filter: grayscale(80%);
+    pointer-events: none;
+}
+
+.level-locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+}
+
+/* ---------- Avatar ---------- */
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--mk-blue);
+}
+
+.avatar-circle-sm {
+    width: 50px;
+    height: 50px;
+}
+
+.avatar-circle-lg {
+    width: 120px;
+    height: 120px;
+}
+
+/* ---------- Badge ---------- */
+.badge-mk {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--mk-yellow);
+    padding: 5px;
+    transition: transform 0.3s;
+}
+
+.badge-mk:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* ---------- Barre de progression jeu ---------- */
+.progress-mk {
+    height: 20px;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+}
+
+.progress-mk .progress-bar {
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--mk-green), var(--mk-blue));
+    transition: width 0.5s ease;
+}
+
+/* ---------- Drag & Drop ---------- */
+.drag-item {
+    cursor: grab;
+    padding: 15px;
+    border: 3px dashed var(--mk-blue);
+    border-radius: var(--mk-radius-sm);
+    background: #fff;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.drag-item:active {
+    cursor: grabbing;
+}
+
+.drop-target {
+    min-height: 100px;
+    border: 3px dashed #ccc;
+    border-radius: var(--mk-radius-sm);
+    background: rgba(74, 144, 217, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.drop-target.ui-droppable-hover {
+    border-color: var(--mk-green);
+    background: rgba(126, 211, 33, 0.1);
+}
+
+.drop-target.matched {
+    border-color: var(--mk-green);
+    border-style: solid;
+    background: rgba(126, 211, 33, 0.15);
+}
+
+/* ---------- Formulaires ---------- */
+.form-mk .form-control {
+    border-radius: var(--mk-radius-sm);
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    font-size: 1rem;
+}
+
+.form-mk .form-control:focus {
+    border-color: var(--mk-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .btn-mk {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .avatar-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .star-counter {
+        font-size: 1.2rem;
+    }
+}
