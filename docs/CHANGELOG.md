@@ -47,6 +47,12 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#32** - Filtre `AdminFilter` : verifie role === 'admin'
 - **#33** - Filtre `ParentFilter` : verifie role === 'parent'
 - **#34** - Enregistrement des 3 filtres (auth, admin, parent) dans `Config/Filters.php`
+- **#35** - Controller `Auth::register()` : inscription POST + validation + password_hash()
+- **#36** - Controller `Auth::checkEmail()` : verification unicite email AJAX → JSON
+- **#37** - Controller `Auth::login()` : connexion POST + password_verify() + session
+- **#38** - Controller `Auth::logout()` : destruction session
+- **#39** - Controller `Auth::forgotPassword()` : generation token + lien reinitialisation
+- **#40** - Controller `Auth::resetPassword()` : validation token + mise a jour password
 
 ### Phase 5 - Layouts et theme (partiel)
 - **#46** - Layout principal `app/Views/layouts/main.php`
