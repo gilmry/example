@@ -82,3 +82,7 @@ Toutes les modifications notables du projet sont documentees dans ce fichier.
 - **#63** - Model `ChildLevelProgressModel` : getProgressForChild(), unlockNextLevel()
 - **#64** - Model `ChildBadgeModel` : getBadgesForChild(), awardBadge()
 - **#65** - Model `BadgeModel` : getAll(), checkAndAward()
+- **#66** - Controller `Parent\Progression::index()` : vue d'ensemble par enfant
+- **#67** - Controller `Parent\Progression::levelDetail()` : detail par niveau
+- **#68** - Controller `Parent\Progression::history()` : historique des scores
+- **#69** - Controller `Parent\Progression::badges()` : collection badges
